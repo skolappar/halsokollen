@@ -59,23 +59,39 @@ function ritaBild(w, h, nyckel) {
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 
   if (nyckel === 'somn') {
-    /* måne och säng */
+    /* someone asleep in bed under the moon, with Z z z (the old loops read as a fence) */
     ctx.fillStyle = GULD;
-    ctx.beginPath(); ctx.arc(-s * 0.75, -s * 0.55, s * 0.42, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-s * 0.85, -s * 0.75, s * 0.36, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = LJUS;
-    ctx.beginPath(); ctx.arc(-s * 0.55, -s * 0.68, s * 0.40, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-s * 0.68, -s * 0.86, s * 0.34, 0, Math.PI * 2); ctx.fill();
+    // bed: headboard, frame and legs
+    ctx.fillStyle = '#8A5A3C';
+    ctx.beginPath(); ctx.roundRect(-s * 1.15, -s * 0.25, s * 0.16, s * 1.0, s * 0.05); ctx.fill();
+    ctx.fillRect(-s * 1.1, s * 0.62, s * 0.12, s * 0.2);
+    ctx.fillRect(s * 0.98, s * 0.62, s * 0.12, s * 0.2);
+    ctx.beginPath(); ctx.roundRect(-s * 1.1, s * 0.4, s * 2.2, s * 0.26, s * 0.06); ctx.fill();
+    // pillow and head
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(-s * 0.98, s * 0.0, s * 0.62, s * 0.4, s * 0.16); ctx.fill();
+    ctx.fillStyle = HUD;
+    ctx.beginPath(); ctx.arc(-s * 0.62, s * 0.08, s * 0.24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6B4A2A';
+    ctx.beginPath(); ctx.arc(-s * 0.68, s * 0.0, s * 0.24, Math.PI * 0.95, Math.PI * 1.9); ctx.fill();
+    ctx.strokeStyle = MÖRK; ctx.lineWidth = s * 0.04;
+    ctx.beginPath(); ctx.arc(-s * 0.52, s * 0.1, s * 0.06, 0.2, Math.PI - 0.2); ctx.stroke();
+    // blanket over the body
     ctx.fillStyle = BLÅ;
     ctx.beginPath();
-    ctx.roundRect(-s * 1.05, s * 0.15, s * 2.1, s * 0.55, s * 0.08); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.roundRect(-s * 0.85, -s * 0.05, s * 0.7, s * 0.28, s * 0.1); ctx.fill();
-    ctx.beginPath(); ctx.arc(-s * 0.35, -s * 0.08, s * 0.18, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = MÖRK; ctx.lineWidth = s * 0.05;
-    ctx.beginPath(); ctx.moveTo(s * 0.05, -s * 0.02); ctx.lineTo(s * 0.9, -s * 0.02);
-    ctx.lineTo(s * 0.9, s * 0.15); ctx.stroke();
-    for (let i = 0; i < 3; i += 1) {
-      ctx.beginPath(); ctx.arc(s * (0.15 + i * 0.28), s * 0.06, s * 0.12, 0, Math.PI); ctx.stroke();
-    }
+    ctx.moveTo(-s * 0.42, s * 0.42);
+    ctx.quadraticCurveTo(-s * 0.4, -s * 0.05, s * 0.2, s * 0.05);
+    ctx.quadraticCurveTo(s * 0.9, s * 0.1, s * 1.05, s * 0.42);
+    ctx.closePath(); ctx.fill();
+    // Z z z
+    ctx.fillStyle = MÖRK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    [[0.05, -0.35, 0.34], [0.38, -0.62, 0.26], [0.64, -0.84, 0.2]].forEach(function (z) {
+      ctx.font = '800 ' + Math.round(s * z[2]) + 'px system-ui, sans-serif';
+      ctx.fillText('Z', s * z[0], s * z[1]);
+    });
   } else if (nyckel === 'mat') {
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(0, s * 0.12, s * 0.95, 0, Math.PI * 2); ctx.fill();
@@ -172,15 +188,30 @@ function ritaBild(w, h, nyckel) {
     ctx.fillStyle = '#7A5B4A';
     ctx.beginPath(); ctx.roundRect(-s * 0.04, s * 0.35, s * 0.08, s * 0.55, s * 0.03); ctx.fill();
   } else if (nyckel === 'lever') {
-    ctx.fillStyle = '#8C5A44';
+    /* the liver (a big lobe and a pointed one, the green gall bladder below) beside a glass */
+    ctx.fillStyle = '#8C4A3A';
     ctx.beginPath();
-    ctx.moveTo(-s * 0.9, -s * 0.25);
-    ctx.quadraticCurveTo(0, -s * 0.75, s * 0.95, -s * 0.2);
-    ctx.quadraticCurveTo(s * 0.55, s * 0.55, 0, s * 0.45);
-    ctx.quadraticCurveTo(-s * 0.7, s * 0.35, -s * 0.9, -s * 0.25);
+    ctx.moveTo(-s * 1.15, -s * 0.2);
+    ctx.quadraticCurveTo(-s * 0.9, -s * 0.62, -s * 0.2, -s * 0.55);
+    ctx.quadraticCurveTo(s * 0.35, -s * 0.5, s * 0.55, -s * 0.38);
+    ctx.quadraticCurveTo(s * 0.2, -s * 0.05, -s * 0.25, s * 0.25);
+    ctx.quadraticCurveTo(-s * 0.7, s * 0.6, -s * 1.0, s * 0.35);
+    ctx.quadraticCurveTo(-s * 1.25, s * 0.1, -s * 1.15, -s * 0.2);
     ctx.fill();
-    ctx.strokeStyle = '#6A4232'; ctx.lineWidth = s * 0.05;
-    ctx.beginPath(); ctx.moveTo(-s * 0.1, -s * 0.4); ctx.lineTo(-s * 0.05, s * 0.35); ctx.stroke();
+    ctx.strokeStyle = '#6A3428'; ctx.lineWidth = s * 0.05;
+    ctx.beginPath(); ctx.moveTo(-s * 0.3, -s * 0.52); ctx.quadraticCurveTo(-s * 0.4, -s * 0.1, -s * 0.5, s * 0.25); ctx.stroke();
+    ctx.fillStyle = '#6E9A4E';
+    ctx.beginPath(); ctx.ellipse(-s * 0.38, s * 0.3, s * 0.1, s * 0.16, 0.3, 0, Math.PI * 2); ctx.fill();
+    // a glass of wine
+    const gx = s * 0.95;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.moveTo(gx - s * 0.28, -s * 0.5); ctx.lineTo(gx + s * 0.28, -s * 0.5);
+    ctx.quadraticCurveTo(gx + s * 0.3, s * 0.0, gx, s * 0.05); ctx.quadraticCurveTo(gx - s * 0.3, s * 0.0, gx - s * 0.28, -s * 0.5); ctx.fill();
+    ctx.fillStyle = '#9B2D3A';
+    ctx.beginPath(); ctx.moveTo(gx - s * 0.27, -s * 0.28); ctx.lineTo(gx + s * 0.27, -s * 0.28);
+    ctx.quadraticCurveTo(gx + s * 0.28, s * 0.0, gx, s * 0.04); ctx.quadraticCurveTo(gx - s * 0.28, s * 0.0, gx - s * 0.27, -s * 0.28); ctx.fill();
+    ctx.strokeStyle = '#9DB3BE'; ctx.lineWidth = s * 0.05;
+    ctx.beginPath(); ctx.moveTo(gx, s * 0.05); ctx.lineTo(gx, s * 0.5); ctx.moveTo(gx - s * 0.2, s * 0.5); ctx.lineTo(gx + s * 0.2, s * 0.5); ctx.stroke();
   } else if (nyckel === 'samtal') {
     ctx.fillStyle = BLÅ;
     ctx.beginPath(); ctx.roundRect(-s * 1.0, -s * 0.8, s * 1.1, s * 0.8, s * 0.18); ctx.fill();
@@ -242,8 +273,8 @@ function blanda(alts) {
     const j = Math.floor(Math.random() * (i + 1));
     const t = a[i]; a[i] = a[j]; a[j] = t;
   }
-  const first = alts.findIndex(function (x) { return x.ratt; });
-  if (a[0] && a[0].ratt && first === 0 && a[1] && !a[1].ratt) a.push(a.shift());
+  /* a plain shuffle: the old rule moved a right answer away from the first place,
+     so where it is listed first the first button was never right */
   return a;
 }
 
@@ -278,6 +309,7 @@ function byggSvar() {
 function startaBild(tyst) {
   S.klar = false;
   S.fel = 0;
+  $('#nastarad').hidden = true;
   clearTimeout(duckTimer);
   duckTimer = null;
   const u = uppgift();
@@ -299,9 +331,12 @@ function startaNiva(nr, tyst) {
   skicka('level', nr + 1);
   $('#nivaKnapp').textContent = niva().namn;
   $('#ruta').hidden = true;
+  /* a level played again counts from zero, so the total never passes the maximum */
+  S.stjarnor[nr] = 0;
   $('#stjarnText').textContent = S.stjarnor[nr];
-  startaBild(tyst);
-  if (!tyst) tala(niva().intro);
+  startaBild(true);
+  /* the level's intro first, then its first question */
+  if (!tyst) { tala(niva().intro); tala(D.fraga(uppgift())); }
 }
 
 function svara(idx) {
@@ -325,7 +360,7 @@ function svara(idx) {
     tala(txt);
     skicka('round_done', Math.round((S.samling / (D.nivaer.length * D.FIGURER)) * 100));
     visaPrickar();
-    stegaVidare(1600);
+    visaNasta();
     return;
   }
   S.fel += 1;
@@ -349,7 +384,15 @@ function svara(idx) {
     b.disabled = true;
     if (a.ratt) b.classList.add('pulse');
   });
-  stegaVidare(1900);
+  visaNasta();
+}
+
+/* The explanation used to vanish after 1.6 s, long before it was read or spoken; now a
+   Nästa button waits for the pupil, as in the family's other apps. */
+function visaNasta() {
+  $('#nastarad').hidden = false;
+  layout();
+  $('#nasta').scrollIntoView({ block: 'nearest' });
 }
 
 function stegaVidare(extra) {
@@ -378,9 +421,9 @@ function starta() {
   $('#startskarm').hidden = true;
   $('#hud').hidden = false;
   $('#spel').hidden = false;
+  tala(D.FRASER.start);
   startaNiva(0);
   layout();
-  tala(D.FRASER.start);
   skicka('round_start');
 }
 
@@ -392,6 +435,11 @@ function init() {
   $('#startkotte').innerHTML = kotten('glad');
 
   $('#spela').addEventListener('click', starta);
+  $('#nasta').addEventListener('click', function () {
+    if (!S.klar || $('#spel').hidden) return;
+    if (window.__rostStopp) window.__rostStopp();
+    stegaVidare(0);
+  });
 
   $('#nivaKnapp').addEventListener('click', function () {
     startaNiva((S.niva + 1) % D.nivaer.length, true);

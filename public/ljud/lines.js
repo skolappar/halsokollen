@@ -17,7 +17,7 @@ window.__ROST = {
  "Du har tränat och glömt att dricka. Vad händer först?": "e23e682e6e",
  "Rätt! Kroppen består mest av vatten. För lite vatten ger huvudvärk och sämre koncentration.": "cb91031eca",
  "Du får huvudvärk och blir trött – kroppen behöver vatten.": "70db357d71",
- "Du ligger med mobilen i sängen en timme före du somnar. Vad gör det med sömnen?": "31b9a84411",
+ "Du ligger med mobilen i sängen en timme innan du somnar. Vad gör det med sömnen?": "f690e74a5a",
  "Rätt! Skärmen och alla intryck håller hjärnan vaken. Lägg undan mobilen en stund före sänggåendet.": "d10537a0d1",
  "Det blir svårare att somna – lägg undan mobilen före sänggåendet.": "191be0c82a",
  "Nivå 2. Vad händer i kroppen? Välj rätt förklaring.": "3ef5da35b6",

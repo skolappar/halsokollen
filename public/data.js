@@ -39,7 +39,7 @@
         bra: 'Rätt! Kroppen består mest av vatten. För lite vatten ger huvudvärk och sämre koncentration.',
         fel2: 'Du får huvudvärk och blir trött – kroppen behöver vatten.' },
       { bild: 'mobil',
-        q: 'Du ligger med mobilen i sängen en timme före du somnar. Vad gör det med sömnen?',
+        q: 'Du ligger med mobilen i sängen en timme innan du somnar. Vad gör det med sömnen?',
         alt: ['Det blir svårare att somna', 'Du somnar snabbare', 'Du sover djupare'],
         svar: 'Det blir svårare att somna',
         bra: 'Rätt! Skärmen och alla intryck håller hjärnan vaken. Lägg undan mobilen en stund före sänggåendet.',
